@@ -36,11 +36,11 @@ class Database
             $config = require $configPath;
 
             $dsn = sprintf(
-                "pgsql:host=%s;port=%d;dbname=%s;options='--client_encoding=UTF8'",
-                $config['host'],
-                $config['port'],
-                $config['database']
-            );
+    "pgsql:host=%s;port=%d;dbname=%s;sslmode=require;options='--client_encoding=UTF8'",
+    $config['host'],
+    $config['port'],
+    $config['database']
+);
 
             try {
                 self::$instance = new PDO(
